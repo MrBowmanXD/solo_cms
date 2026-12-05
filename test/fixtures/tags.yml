@@ -1,0 +1,7 @@
+rails:
+  name: Rails
+  slug: rails
+
+hotwire:
+  name: Hotwire
+  slug: hotwire

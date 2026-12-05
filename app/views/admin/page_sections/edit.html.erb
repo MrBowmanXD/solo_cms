@@ -1,0 +1,8 @@
+<% content_for :title, "Editar sección" %>
+
+<div class="mb-6">
+  <h1 class="text-2xl font-bold tracking-tight text-gray-900">Editar sección</h1>
+  <p class="mt-1 text-sm text-gray-500"><%= @page.title %> · <%= @section.kind_label %></p>
+</div>
+
+<%= render "form", page: @page, section: @section %>

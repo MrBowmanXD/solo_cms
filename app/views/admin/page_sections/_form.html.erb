@@ -1,0 +1,109 @@
+<%= form_with model: [:admin, page, section], class: "space-y-6", data: { controller: "section-form" } do |form| %>
+  <%= render "admin/shared/errors", object: section %>
+
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <%= form.label :kind, "Tipo de sección", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.select :kind,
+          PageSection::KINDS.map { |kind, label| [label, kind] },
+          {},
+          class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200",
+          data: { section_form_target: "kind", action: "change->section-form#toggle" } %>
+        <p class="mt-1 text-xs text-gray-500">Elige el tipo de bloque. Los campos que no apliquen se ocultan automáticamente.</p>
+      </div>
+
+      <div>
+        <%= form.label :eyebrow, "Antetítulo", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :eyebrow, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200", placeholder: "Ej. Nuestros tratamientos" %>
+      </div>
+
+      <div>
+        <%= form.label :title, "Título", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :title, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200" %>
+      </div>
+
+      <div class="sm:col-span-2">
+        <%= form.label :subtitle, "Subtítulo", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_area :subtitle, rows: 2, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200" %>
+      </div>
+
+      <div class="sm:col-span-2">
+        <%= form.label :body, "Texto", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.rich_text_area :body, class: "min-h-40" %>
+      </div>
+    </div>
+  </div>
+
+  <% image_kinds = %w[hero image_text] %>
+  <div data-section-form-target="panel" data-kinds="<%= image_kinds.join(" ") %>" <%= "hidden" unless image_kinds.include?(section.kind) %>>
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h2 class="mb-4 font-semibold text-gray-900">Imagen principal</h2>
+
+      <% if section.image.attached? %>
+        <div class="mb-4 flex items-center gap-4">
+          <%= image_tag section.image, class: "h-24 w-24 rounded-lg object-cover", alt: section.title %>
+          <p class="text-xs text-gray-500">Sube otra imagen para reemplazarla.</p>
+        </div>
+      <% end %>
+
+      <%= form.label :image, "Imagen", class: "mb-1 block text-sm font-medium text-gray-700" %>
+      <%= form.file_field :image, accept: "image/*", class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-rose-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-rose-700" %>
+    </div>
+  </div>
+
+  <% cta_kinds = %w[hero image_text cta contact] %>
+  <div data-section-form-target="panel" data-kinds="<%= cta_kinds.join(" ") %>" <%= "hidden" unless cta_kinds.include?(section.kind) %>>
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h2 class="mb-4 font-semibold text-gray-900">Botón</h2>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <%= form.label :cta_label, "Texto del botón", class: "mb-1 block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :cta_label, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200", placeholder: "Reservar cita" %>
+        </div>
+        <div>
+          <%= form.label :cta_url, "Enlace del botón", class: "mb-1 block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :cta_url, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200", placeholder: "/pages/contacto o https://wa.me/..." %>
+        </div>
+      </div>
+      <p class="mt-2 text-xs text-gray-500">Si lo dejas vacío, el botón llevará al enlace de reserva configurado en Ajustes.</p>
+    </div>
+  </div>
+
+  <% item_kinds = %w[services gallery testimonials] %>
+  <div data-section-form-target="panel" data-kinds="<%= item_kinds.join(" ") %>" <%= "hidden" unless item_kinds.include?(section.kind) %>>
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm" data-controller="nested-form">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-semibold text-gray-900">Elementos</h2>
+          <p class="mt-1 text-xs text-gray-500">
+            Servicios: icono, título, duración/precio y descripción. Galería: imagen y pie de foto.
+            Testimonios: nombre, tratamiento y texto.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-3" data-nested-form-target="target">
+        <%= form.fields_for :items do |item_form| %>
+          <%= render "item_fields", item: item_form, section: section %>
+        <% end %>
+      </div>
+
+      <template data-nested-form-target="template">
+        <%= form.fields_for :items, PageSectionItem.new, child_index: "NEW_RECORD" do |item_form| %>
+          <%= render "item_fields", item: item_form, section: section %>
+        <% end %>
+      </template>
+
+      <button type="button" data-action="nested-form#add"
+        class="mt-4 rounded-md border border-dashed border-gray-300 px-4 py-2 text-sm font-medium text-gray-600 transition hover:border-rose-300 hover:text-rose-700">
+        + Añadir elemento
+      </button>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit "Guardar sección", class: "rounded-md bg-rose-600 px-5 py-2 text-sm font-medium text-white hover:bg-rose-500" %>
+    <%= link_to "Cancelar", edit_admin_page_path(page), class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
+  </div>
+<% end %>

@@ -1,0 +1,27 @@
+<section class="mx-auto max-w-6xl px-5 py-16">
+  <div class="relative overflow-hidden rounded-[2rem] bg-stone-900 px-8 py-14 text-center text-white sm:px-12">
+    <div class="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-rose-500/20 blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-amber-300/10 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-2xl">
+      <% if section.eyebrow.present? %>
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-rose-300"><%= section.eyebrow %></p>
+      <% end %>
+
+      <% if section.title.present? %>
+        <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl"><%= section.title %></h2>
+      <% end %>
+
+      <% if section.subtitle.present? %>
+        <p class="mt-4 text-lg text-stone-300"><%= section.subtitle %></p>
+      <% end %>
+
+      <% if section.cta_label.present? %>
+        <%= link_to section.cta_label, section_cta_url(section),
+          target: (section_cta_url(section).start_with?("http") ? "_blank" : nil),
+          rel: (section_cta_url(section).start_with?("http") ? "noopener" : nil),
+          class: "mt-8 inline-flex rounded-full bg-rose-500 px-7 py-3 text-sm font-medium text-white transition hover:bg-rose-400" %>
+      <% end %>
+    </div>
+  </div>
+</section>

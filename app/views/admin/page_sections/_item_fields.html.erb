@@ -1,0 +1,44 @@
+<div class="rounded-lg border border-gray-200 bg-gray-50 p-4" data-nested-form-item>
+  <div class="grid gap-3 sm:grid-cols-3">
+    <div>
+      <%= item.label :icon, "Icono", class: "mb-1 block text-xs font-medium text-gray-600" %>
+      <%= item.text_field :icon, class: "block w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-sm", placeholder: "✨" %>
+    </div>
+    <div>
+      <%= item.label :title, "Título / Nombre", class: "mb-1 block text-xs font-medium text-gray-600" %>
+      <%= item.text_field :title, class: "block w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-sm" %>
+    </div>
+    <div>
+      <%= item.label :subtitle, "Subtítulo / Tratamiento", class: "mb-1 block text-xs font-medium text-gray-600" %>
+      <%= item.text_field :subtitle, class: "block w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-sm" %>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <%= item.label :body, "Descripción / Testimonio", class: "mb-1 block text-xs font-medium text-gray-600" %>
+    <%= item.text_area :body, rows: 2, class: "block w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-sm" %>
+  </div>
+
+  <div class="mt-3 flex flex-wrap items-end gap-3">
+    <div class="flex-1">
+      <%= item.label :image, "Imagen", class: "mb-1 block text-xs font-medium text-gray-600" %>
+      <%= item.file_field :image, accept: "image/*", class: "block w-full rounded-md border border-gray-300 px-2.5 py-1.5 text-sm file:mr-2 file:rounded file:border-0 file:bg-rose-50 file:px-2 file:py-1 file:text-xs file:font-medium file:text-rose-700" %>
+    </div>
+
+    <% if item.object.image.attached? %>
+      <div class="flex items-center gap-2">
+        <%= image_tag item.object.image, class: "h-12 w-12 rounded-md object-cover", alt: item.object.title %>
+        <span class="text-xs text-gray-500">Imagen actual</span>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-3 flex justify-end">
+    <% if item.object.persisted? %>
+      <%= item.hidden_field :_destroy, value: "0" %>
+    <% end %>
+    <button type="button" data-action="nested-form#remove" class="text-xs font-medium text-red-600 hover:underline">
+      Quitar elemento
+    </button>
+  </div>
+</div>

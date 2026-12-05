@@ -1,0 +1,51 @@
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-[#f7ece6] via-[#fbf8f5] to-[#f2e4dc]"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:py-24">
+    <div>
+      <% if section.eyebrow.present? %>
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-rose-600"><%= section.eyebrow %></p>
+      <% end %>
+
+      <% if section.title.present? %>
+        <h1 class="max-w-xl font-serif text-4xl font-medium leading-[1.05] tracking-tight text-stone-900 sm:text-5xl lg:text-6xl">
+          <%= section.title %>
+        </h1>
+      <% end %>
+
+      <% if section.subtitle.present? %>
+        <p class="mt-6 max-w-lg text-lg leading-8 text-stone-600"><%= section.subtitle %></p>
+      <% end %>
+
+      <% if section.body.present? %>
+        <div class="trix-content mt-4 max-w-lg text-stone-600"><%= section.body %></div>
+      <% end %>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <% if section.cta_label.present? %>
+          <%= link_to section.cta_label, section_cta_url(section),
+            target: (section_cta_url(section).start_with?("http") ? "_blank" : nil),
+            rel: (section_cta_url(section).start_with?("http") ? "noopener" : nil),
+            class: "rounded-full bg-rose-600 px-7 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-rose-700" %>
+        <% end %>
+
+        <% if site_settings.whatsapp_link.present? %>
+          <%= link_to "WhatsApp", site_settings.whatsapp_link, target: "_blank", rel: "noopener",
+            class: "rounded-full border border-stone-300 bg-white/70 px-7 py-3 text-sm font-medium text-stone-700 transition hover:border-rose-300 hover:text-rose-700" %>
+        <% end %>
+      </div>
+
+      <p class="mt-8 text-xs uppercase tracking-[0.18em] text-stone-500">Tratamientos personalizados · Tecnología avanzada</p>
+    </div>
+
+    <div class="relative">
+      <div class="absolute -right-6 -top-6 h-40 w-40 rounded-full bg-rose-200/50 blur-2xl"></div>
+      <% if section.image.attached? %>
+        <%= image_tag section.image, alt: section.title, class: "relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-xl shadow-stone-300/40" %>
+      <% else %>
+        <div class="relative flex aspect-[4/5] w-full items-center justify-center rounded-[2rem] border border-white/60 bg-gradient-to-br from-rose-100 to-stone-100 shadow-xl shadow-stone-300/30">
+          <span class="font-serif text-4xl italic text-rose-300"><%= clinic_name %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

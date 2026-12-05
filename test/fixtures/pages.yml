@@ -1,0 +1,9 @@
+about:
+  title: About
+  slug: about
+  published_at: <%= 1.week.ago %>
+
+privacy:
+  title: Privacy
+  slug: privacy
+  published_at:

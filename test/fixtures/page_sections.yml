@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+about_hero:
+  page: about
+  kind: hero
+  position: 0
+  eyebrow: Welcome
+  title: About
+  subtitle: A small clinic with a calm approach.
+  cta_label: Book a visit
+  cta_url: /pages/contact
+
+about_text:
+  page: about
+  kind: rich_text
+  position: 1
+  eyebrow: Our story
+  title: How we started
+  subtitle: A few words about the clinic.

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Admin" %> · Solo CMS</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+    <%= stylesheet_link_tag "tailwind", "actiontext", "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-gray-100 text-gray-900 antialiased">
+    <div class="flex min-h-screen">
+      <aside class="hidden w-60 flex-col bg-gray-900 p-5 text-gray-300 lg:flex">
+        <%= link_to admin_root_path, class: "mb-8 text-xl font-bold text-white" do %>
+          Solo<span class="text-indigo-400">CMS</span>
+        <% end %>
+
+        <nav class="flex flex-col gap-1 text-sm font-medium">
+          <%= admin_nav_link "Dashboard", admin_root_path %>
+          <%= admin_nav_link "Posts", admin_posts_path %>
+          <%= admin_nav_link "Pages", admin_pages_path %>
+          <%= admin_nav_link "Categories", admin_categories_path %>
+          <%= admin_nav_link "Tags", admin_tags_path %>
+          <%= admin_nav_link "Ajustes", edit_admin_settings_path %>
+        </nav>
+
+        <div class="mt-auto flex flex-col gap-1 border-t border-gray-800 pt-4 text-sm">
+          <%= link_to "View site", root_path, class: "rounded-md px-3 py-2 hover:bg-gray-800 hover:text-white", target: "_blank", rel: "noopener" %>
+          <%= button_to "Sign out", session_path, method: :delete, class: "w-full rounded-md px-3 py-2 text-left hover:bg-gray-800 hover:text-white" %>
+        </div>
+      </aside>
+
+      <div class="flex flex-1 flex-col">
+        <header class="flex items-center justify-between border-b border-gray-200 bg-white px-5 py-4 lg:px-8">
+          <div class="flex items-center gap-4">
+            <%= link_to "SoloCMS", admin_root_path, class: "text-lg font-bold lg:hidden" %>
+            <span class="hidden text-sm text-gray-500 lg:block">Signed in as <%= Current.user.email_address %></span>
+          </div>
+          <%= link_to "New post", new_admin_post_path, class: "rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-500" %>
+        </header>
+
+        <main class="flex-1 px-5 py-8 lg:px-8">
+          <%= render "shared/flash" %>
+          <%= yield %>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

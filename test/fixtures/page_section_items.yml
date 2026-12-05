@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+first_service:
+  section: about_hero
+  position: 0
+  icon: "✦"
+  title: Facial treatment
+  subtitle: 60 min
+  body: A gentle, personalised facial treatment.
+
+second_service:
+  section: about_hero
+  position: 1
+  icon: "◈"
+  title: Body massage
+  subtitle: 60 min
+  body: A relaxing massage to restore balance.

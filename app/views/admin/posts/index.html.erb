@@ -1,0 +1,52 @@
+<% content_for :title, "Posts" %>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold tracking-tight text-gray-900">Posts</h1>
+  <%= link_to "New post", new_admin_post_path, class: "rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500" %>
+</div>
+
+<nav class="mb-6 flex gap-2">
+  <% [["All", admin_posts_path], ["Published", admin_posts_path(status: "published")], ["Drafts", admin_posts_path(status: "drafts")]].each do |label, path| %>
+    <% active = (label == "All" && params[:status].blank?) || params[:status] == label.downcase %>
+    <%= link_to label, path,
+      class: "rounded-md px-3 py-1.5 text-sm font-medium #{active ? "bg-gray-900 text-white" : "bg-white text-gray-600 border border-gray-300 hover:bg-gray-50"}" %>
+  <% end %>
+</nav>
+
+<div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+  <table class="min-w-full divide-y divide-gray-200 text-sm">
+    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+      <tr>
+        <th class="px-5 py-3">Title</th>
+        <th class="px-5 py-3">Category</th>
+        <th class="px-5 py-3">Status</th>
+        <th class="px-5 py-3">Date</th>
+        <th class="px-5 py-3 text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      <% @posts.each do |post| %>
+        <tr>
+          <td class="px-5 py-3">
+            <p class="font-medium text-gray-900"><%= link_to post.title, admin_post_path(post), class: "hover:text-indigo-600" %></p>
+            <p class="text-xs text-gray-500">by <%= post.user.email_address %></p>
+          </td>
+          <td class="px-5 py-3 text-gray-600"><%= post.category.name %></td>
+          <td class="px-5 py-3"><%= status_badge(post.published?) %></td>
+          <td class="px-5 py-3 text-gray-500"><%= post.published_at&.strftime("%b %-d, %Y") || "—" %></td>
+          <td class="px-5 py-3">
+            <div class="flex justify-end gap-3">
+              <%= link_to "Edit", edit_admin_post_path(post), class: "font-medium text-gray-600 hover:text-gray-900" %>
+              <%= button_to "Delete", admin_post_path(post), method: :delete,
+                class: "font-medium text-red-600 hover:text-red-700",
+                form: { data: { turbo_confirm: "Delete this post?" } } %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @posts.empty? %>
+    <p class="px-5 py-10 text-center text-sm text-gray-500">No posts found.</p>
+  <% end %>
+</div>

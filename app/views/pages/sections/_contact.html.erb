@@ -1,0 +1,67 @@
+<section class="mx-auto max-w-6xl px-5 py-16">
+  <div class="grid items-start gap-12 lg:grid-cols-2">
+    <div>
+      <% if section.eyebrow.present? %>
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-rose-600"><%= section.eyebrow %></p>
+      <% end %>
+
+      <% if section.title.present? %>
+        <h2 class="font-serif text-3xl font-medium tracking-tight text-stone-900 sm:text-4xl"><%= section.title %></h2>
+      <% end %>
+
+      <% if section.subtitle.present? %>
+        <p class="mt-3 text-lg text-stone-600"><%= section.subtitle %></p>
+      <% end %>
+
+      <div class="trix-content mt-5 text-stone-600">
+        <%= section.body %>
+      </div>
+    </div>
+
+    <div class="rounded-[1.75rem] border border-stone-200 bg-white p-8 shadow-sm">
+      <p class="font-serif text-2xl font-medium text-stone-900">Visítanos</p>
+
+      <dl class="mt-6 space-y-4 text-sm">
+        <% if site_settings.address.present? %>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Dirección</dt>
+            <dd class="mt-1 text-stone-700"><%= site_settings.address %></dd>
+          </div>
+        <% end %>
+
+        <% if site_settings.phone.present? %>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Teléfono</dt>
+            <dd class="mt-1"><%= link_to site_settings.phone, "tel:#{site_settings.phone.gsub(/[^\d+]/, "")}", class: "text-rose-700 hover:underline" %></dd>
+          </div>
+        <% end %>
+
+        <% if site_settings.email.present? %>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Email</dt>
+            <dd class="mt-1"><%= mail_to site_settings.email, site_settings.email, class: "text-rose-700 hover:underline" %></dd>
+          </div>
+        <% end %>
+
+        <% if site_settings.opening_hours.present? %>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Horario</dt>
+            <dd class="mt-1 text-stone-700"><%= site_settings.opening_hours %></dd>
+          </div>
+        <% end %>
+      </dl>
+
+      <div class="mt-8 flex flex-col gap-3">
+        <% if site_settings.whatsapp_link.present? %>
+          <%= link_to "Escríbenos por WhatsApp", site_settings.whatsapp_link, target: "_blank", rel: "noopener",
+            class: "rounded-full bg-rose-600 px-6 py-3 text-center text-sm font-medium text-white transition hover:bg-rose-700" %>
+        <% end %>
+
+        <% if section.cta_label.present? %>
+          <%= link_to section.cta_label, section_cta_url(section),
+            class: "rounded-full border border-stone-300 px-6 py-3 text-center text-sm font-medium text-stone-700 transition hover:border-rose-300 hover:text-rose-700" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

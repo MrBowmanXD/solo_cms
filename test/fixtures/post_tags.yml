@@ -1,0 +1,7 @@
+published_rails:
+  post: published
+  tag: rails
+
+draft_hotwire:
+  post: draft
+  tag: hotwire

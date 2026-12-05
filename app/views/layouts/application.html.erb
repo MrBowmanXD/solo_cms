@@ -1,29 +1,144 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
   <head>
-    <title><%= content_for(:title) || "Solo Cms" %></title>
+    <title><%= content_for(:title) || clinic_name %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= content_for(:meta_description) || clinic_tagline %>">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Solo Cms">
+    <meta name="application-name" content="<%= clinic_name %>">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag "tailwind", "actiontext", "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="min-h-screen bg-[#fbf8f5] font-sans text-stone-800 antialiased">
+    <% if site_settings.phone.present? || site_settings.address.present? || site_settings.opening_hours.present? %>
+      <div class="bg-stone-900 text-stone-200">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-2 text-xs tracking-wide">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <% if site_settings.phone.present? %>
+              <span><%= link_to site_settings.phone, "tel:#{site_settings.phone.gsub(/[^\d+]/, "")}", class: "hover:text-white" %></span>
+            <% end %>
+            <% if site_settings.address.present? %>
+              <span class="hidden sm:inline"><%= site_settings.address %></span>
+            <% end %>
+          </div>
+          <% if site_settings.opening_hours.present? %>
+            <span><%= site_settings.opening_hours %></span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <header class="sticky top-0 z-40 border-b border-stone-200/70 bg-[#fbf8f5]/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+        <%= link_to root_path, class: "flex items-center gap-3" do %>
+          <% if site_settings.logo.attached? %>
+            <%= image_tag site_settings.logo, class: "h-11 w-auto", alt: clinic_name %>
+          <% else %>
+            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-rose-200 bg-rose-50 font-serif text-lg font-semibold text-rose-700">
+              <%= clinic_name.first.upcase %>
+            </span>
+            <span class="leading-tight">
+              <span class="block font-serif text-2xl font-medium tracking-tight text-stone-900"><%= clinic_name %></span>
+              <span class="block text-[10px] uppercase tracking-[0.22em] text-stone-500">Estética avanzada</span>
+            </span>
+          <% end %>
+        <% end %>
+
+        <nav class="order-3 flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-stone-600 md:order-2 md:w-auto">
+          <%= link_to "Inicio", root_path, class: "transition hover:text-rose-700" %>
+          <% navigation_pages.each do |page| %>
+            <%= link_to page.title, page_path(page), class: "transition hover:text-rose-700" %>
+          <% end %>
+          <%= link_to "Novedades", posts_path, class: "transition hover:text-rose-700" %>
+        </nav>
+
+        <%= link_to "Reservar cita", booking_url,
+          target: (booking_url.start_with?("http") ? "_blank" : nil),
+          rel: (booking_url.start_with?("http") ? "noopener" : nil),
+          class: "order-2 rounded-full bg-rose-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-rose-700 md:order-3" %>
+      </div>
+    </header>
+
+    <main>
+      <div class="mx-auto max-w-6xl px-5 pt-6">
+        <%= render "shared/flash" %>
+      </div>
+      <%= yield %>
+    </main>
+
+    <footer class="mt-20 bg-stone-900 text-stone-300">
+      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <p class="font-serif text-3xl font-medium text-white"><%= clinic_name %></p>
+          <p class="mt-3 max-w-xs text-sm leading-6 text-stone-400"><%= clinic_tagline %></p>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Navegación</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><%= link_to "Inicio", root_path, class: "hover:text-white" %></li>
+            <% navigation_pages.each do |page| %>
+              <li><%= link_to page.title, page_path(page), class: "hover:text-white" %></li>
+            <% end %>
+            <li><%= link_to "Novedades", posts_path, class: "hover:text-white" %></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Contacto</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <% if site_settings.address.present? %>
+              <li><%= site_settings.address %></li>
+            <% end %>
+            <% if site_settings.phone.present? %>
+              <li><%= link_to site_settings.phone, "tel:#{site_settings.phone.gsub(/[^\d+]/, "")}", class: "hover:text-white" %></li>
+            <% end %>
+            <% if site_settings.email.present? %>
+              <li><%= mail_to site_settings.email, site_settings.email, class: "hover:text-white" %></li>
+            <% end %>
+            <% if site_settings.opening_hours.present? %>
+              <li class="text-stone-400"><%= site_settings.opening_hours %></li>
+            <% end %>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Síguenos</p>
+          <ul class="mt-4 space-y-2 text-sm">
+            <% if site_settings.instagram.present? %>
+              <li><%= link_to "Instagram", site_settings.instagram, target: "_blank", rel: "noopener", class: "hover:text-white" %></li>
+            <% end %>
+            <% if site_settings.facebook.present? %>
+              <li><%= link_to "Facebook", site_settings.facebook, target: "_blank", rel: "noopener", class: "hover:text-white" %></li>
+            <% end %>
+            <% if site_settings.whatsapp_link.present? %>
+              <li><%= link_to "WhatsApp", site_settings.whatsapp_link, target: "_blank", rel: "noopener", class: "hover:text-white" %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-800">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-xs text-stone-500">
+          <p>&copy; <%= Time.current.year %> <%= clinic_name %>. Todos los derechos reservados.</p>
+          <p>Diseño y contenido gestionados con Solo CMS</p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

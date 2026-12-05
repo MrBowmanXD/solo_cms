@@ -1,0 +1,15 @@
+<% content_for :title, "Editar página" %>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-2xl font-bold tracking-tight text-gray-900">Editar página</h1>
+    <p class="mt-1 text-sm text-gray-500"><%= @page.title %> · /pages/<%= @page.slug %></p>
+  </div>
+  <% if @page.published? %>
+    <%= link_to "Ver en el sitio", page_path(@page), target: "_blank", rel: "noopener", class: "rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50" %>
+  <% end %>
+</div>
+
+<%= render "form", page: @page %>
+
+<%= render "sections_panel", page: @page %>

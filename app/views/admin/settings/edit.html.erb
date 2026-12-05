@@ -1,0 +1,77 @@
+<% content_for :title, "Ajustes del sitio" %>
+
+<h1 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">Ajustes del sitio</h1>
+<p class="mb-6 text-sm text-gray-500">Estos datos aparecen en la cabecera, el pie de página y la sección de contacto.</p>
+
+<%= form_with model: @settings, url: admin_settings_path, method: :patch, class: "max-w-3xl space-y-6" do |form| %>
+  <%= render "admin/shared/errors", object: @settings %>
+
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <%= form.label :clinic_name, "Nombre de la clínica", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :clinic_name, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200", placeholder: "Clínica de Estética Luminé" %>
+      </div>
+
+      <div class="sm:col-span-2">
+        <%= form.label :tagline, "Frase corta", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :tagline, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200", placeholder: "Bienestar, cuidado y belleza natural." %>
+      </div>
+
+      <div>
+        <%= form.label :phone, "Teléfono", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.telephone_field :phone, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200" %>
+      </div>
+
+      <div>
+        <%= form.label :whatsapp, "WhatsApp", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.telephone_field :whatsapp, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200", placeholder: "+34 600 000 000" %>
+        <p class="mt-1 text-xs text-gray-500">Con prefijo internacional. Se usa para el botón de reserva.</p>
+      </div>
+
+      <div>
+        <%= form.label :email, "Email", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.email_field :email, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200" %>
+      </div>
+
+      <div>
+        <%= form.label :opening_hours, "Horario", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :opening_hours, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200", placeholder: "Lun–Vie 9:00–20:00 · Sáb 9:00–14:00" %>
+      </div>
+
+      <div class="sm:col-span-2">
+        <%= form.label :address, "Dirección", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :address, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200" %>
+      </div>
+
+      <div>
+        <%= form.label :instagram, "Instagram", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.url_field :instagram, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200", placeholder: "https://instagram.com/..." %>
+      </div>
+
+      <div>
+        <%= form.label :facebook, "Facebook", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.url_field :facebook, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200", placeholder: "https://facebook.com/..." %>
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <h2 class="mb-4 font-semibold text-gray-900">Logotipo</h2>
+
+    <% if @settings.logo.attached? %>
+      <div class="mb-4 flex items-center gap-4">
+        <%= image_tag @settings.logo, class: "h-16 w-auto rounded-md border border-gray-200 bg-white p-2", alt: @settings.display_name %>
+        <p class="text-xs text-gray-500">Sube otro archivo para reemplazarlo.</p>
+      </div>
+    <% end %>
+
+    <%= form.label :logo, "Imagen del logotipo", class: "mb-1 block text-sm font-medium text-gray-700" %>
+    <%= form.file_field :logo, accept: "image/*", class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-rose-50 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-rose-700" %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit "Guardar ajustes", class: "rounded-md bg-rose-600 px-5 py-2 text-sm font-medium text-white hover:bg-rose-500" %>
+    <%= link_to "Cancelar", admin_root_path, class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
+  </div>
+<% end %>

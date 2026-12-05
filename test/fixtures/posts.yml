@@ -1,0 +1,15 @@
+published:
+  title: A published post
+  slug: a-published-post
+  excerpt: A short summary of the published post.
+  published_at: <%= 1.day.ago %>
+  user: one
+  category: engineering
+
+draft:
+  title: A draft post
+  slug: a-draft-post
+  excerpt: A short summary of the draft post.
+  published_at:
+  user: two
+  category: design

@@ -1,0 +1,20 @@
+<%= form_with model: [:admin, category], class: "max-w-lg space-y-6" do |form| %>
+  <%= render "admin/shared/errors", object: category %>
+
+  <div class="space-y-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div>
+      <%= form.label :name, class: "mb-1 block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :name, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div>
+      <%= form.label :slug, "Slug", class: "mb-1 block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :slug, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200", placeholder: "auto-generated-from-name" %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit class: "rounded-md bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-500" %>
+    <%= link_to "Cancel", admin_categories_path, class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
+  </div>
+<% end %>

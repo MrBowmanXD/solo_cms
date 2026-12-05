@@ -1,0 +1,39 @@
+<% content_for :title, "Categories" %>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold tracking-tight text-gray-900">Categories</h1>
+  <%= link_to "New category", new_admin_category_path, class: "rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500" %>
+</div>
+
+<div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+  <table class="min-w-full divide-y divide-gray-200 text-sm">
+    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+      <tr>
+        <th class="px-5 py-3">Name</th>
+        <th class="px-5 py-3">Slug</th>
+        <th class="px-5 py-3">Posts</th>
+        <th class="px-5 py-3 text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      <% @categories.each do |category| %>
+        <tr>
+          <td class="px-5 py-3 font-medium text-gray-900"><%= category.name %></td>
+          <td class="px-5 py-3 text-gray-500"><%= category.slug %></td>
+          <td class="px-5 py-3 text-gray-600"><%= category.posts.size %></td>
+          <td class="px-5 py-3">
+            <div class="flex justify-end gap-3">
+              <%= link_to "Edit", edit_admin_category_path(category), class: "font-medium text-gray-600 hover:text-gray-900" %>
+              <%= button_to "Delete", admin_category_path(category), method: :delete,
+                class: "font-medium text-red-600 hover:text-red-700",
+                form: { data: { turbo_confirm: "Delete this category?" } } %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @categories.empty? %>
+    <p class="px-5 py-10 text-center text-sm text-gray-500">No categories yet.</p>
+  <% end %>
+</div>

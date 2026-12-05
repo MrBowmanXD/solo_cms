@@ -1,0 +1,73 @@
+<%= form_with model: [:admin, post], class: "space-y-6" do |form| %>
+  <%= render "admin/shared/errors", object: post %>
+
+  <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div class="space-y-5">
+      <div>
+        <%= form.label :title, class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :title, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200", placeholder: "A clear, compelling title" %>
+      </div>
+
+      <div>
+        <%= form.label :slug, "Slug", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_field :slug, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200", placeholder: "auto-generated-from-title" %>
+        <p class="mt-1 text-xs text-gray-500">Used in the URL. Leave blank to generate it from the title.</p>
+      </div>
+
+      <div>
+        <%= form.label :excerpt, class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.text_area :excerpt, rows: 3, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200", placeholder: "A short summary shown in listings" %>
+      </div>
+
+      <div>
+        <%= form.label :body, "Content", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= form.rich_text_area :body, class: "min-h-64" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h2 class="mb-4 font-semibold text-gray-900">Publishing</h2>
+
+      <div class="space-y-4">
+        <div>
+          <%= form.label :category_id, "Category", class: "mb-1 block text-sm font-medium text-gray-700" %>
+          <%= form.collection_select :category_id, Category.alphabetical, :id, :name,
+            { prompt: "Choose a category" },
+            { class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" } %>
+        </div>
+
+        <div>
+          <%= form.label :published_at, "Publish date", class: "mb-1 block text-sm font-medium text-gray-700" %>
+          <%= form.datetime_local_field :published_at, class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+          <p class="mt-1 text-xs text-gray-500">Leave blank to keep this post as a draft.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h2 class="mb-4 font-semibold text-gray-900">Tags</h2>
+
+      <% if Tag.any? %>
+        <div class="flex flex-wrap gap-3">
+          <%= form.collection_check_boxes :tag_ids, Tag.alphabetical, :id, :name do |builder| %>
+            <label class="flex items-center gap-2 text-sm text-gray-700">
+              <%= builder.check_box class: "rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" %>
+              <%= builder.label %>
+            </label>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="text-sm text-gray-500">
+          No tags yet. <%= link_to "Create one", new_admin_tag_path, class: "font-medium text-indigo-600 hover:underline" %>.
+        </p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit class: "rounded-md bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-500" %>
+    <%= link_to "Cancel", admin_posts_path, class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
+  </div>
+<% end %>

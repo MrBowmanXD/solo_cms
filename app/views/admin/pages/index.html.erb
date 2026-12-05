@@ -1,0 +1,42 @@
+<% content_for :title, "Pages" %>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold tracking-tight text-gray-900">Pages</h1>
+  <%= link_to "New page", new_admin_page_path, class: "rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500" %>
+</div>
+
+<div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+  <table class="min-w-full divide-y divide-gray-200 text-sm">
+    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+      <tr>
+        <th class="px-5 py-3">Title</th>
+        <th class="px-5 py-3">Status</th>
+        <th class="px-5 py-3">Updated</th>
+        <th class="px-5 py-3 text-right">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      <% @pages.each do |page| %>
+        <tr>
+          <td class="px-5 py-3">
+            <p class="font-medium text-gray-900"><%= link_to page.title, admin_page_path(page), class: "hover:text-indigo-600" %></p>
+            <p class="text-xs text-gray-500">/pages/<%= page.slug %></p>
+          </td>
+          <td class="px-5 py-3"><%= status_badge(page.published?) %></td>
+          <td class="px-5 py-3 text-gray-500"><%= page.updated_at.strftime("%b %-d, %Y") %></td>
+          <td class="px-5 py-3">
+            <div class="flex justify-end gap-3">
+              <%= link_to "Edit", edit_admin_page_path(page), class: "font-medium text-gray-600 hover:text-gray-900" %>
+              <%= button_to "Delete", admin_page_path(page), method: :delete,
+                class: "font-medium text-red-600 hover:text-red-700",
+                form: { data: { turbo_confirm: "Delete this page?" } } %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @pages.empty? %>
+    <p class="px-5 py-10 text-center text-sm text-gray-500">No pages yet.</p>
+  <% end %>
+</div>
